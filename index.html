@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💕</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 60px;
+      color: #d63031;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .buttons {
+      display: flex;
+      gap: 80px;
+      position: relative;
+    }
+    button {
+      font-size: 1.6rem;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    #yes {
+      background: #e74c3c;
+      color: white;
+    }
+    #yes:hover {
+      background: #c0392b;
+      transform: scale(1.15);
+    }
+    #no {
+      background: #7f8c8d;
+      color: white;
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Medeea, will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">YES!! 😍</button>
+    <button id="no">No 😔</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn  = document.getElementById('no');
+
+    let noSize = 1.6;     // base font size in rem
+    let yesSize = 1.6;
+
+    // No button shrinks + runs away
+    noBtn.addEventListener('mouseover', () => {
+      noSize = Math.max(0.5, noSize - 0.18);
+      noBtn.style.fontSize = noSize + 'rem';
+      noBtn.style.padding  = (noSize * 10) + 'px ' + (noSize * 30) + 'px';
+
+      // Random movement
+      const x = Math.random() * 400 - 200;
+      const y = Math.random() * 300 - 150;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      // Yes button grows
+      yesSize += 0.22;
+      yesBtn.style.fontSize = yesSize + 'rem';
+      yesBtn.style.padding  = (yesSize * 10) + 'px ' + (yesSize * 30) + 'px';
+    });
+
+    // When No becomes too small → disable clicking
+    noBtn.addEventListener('click', (e) => {
+      if (noSize < 0.9) {
+        e.preventDefault();
+        noBtn.style.pointerEvents = 'none';
+        noBtn.textContent = "Too late 😏";
+        noBtn.style.opacity = '0.4';
+      }
+    });
+
+    // Yes button → redirect
+    yesBtn.addEventListener('click', () => {
+      // Change this URL to whatever you want (cute page, photo, video...)
+      window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; 
+      // or e.g. window.location.href = "https://example.com/medeea-yes.html";
+    });
+  </script>
+
+</body>
+</html>
